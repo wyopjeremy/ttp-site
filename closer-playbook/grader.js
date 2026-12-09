@@ -53,8 +53,6 @@
     <div><label for="gRep">Your name</label><input id="gRep" autocomplete="name"></div>
     <div><label for="gType">Call type</label><select id="gType"><option>first call</option><option>second call</option><option>webinar game plan call</option><option>follow-up</option></select></div>
   </div>
-  <label for="gCode">Team code</label>
-  <input id="gCode" type="password" autocomplete="off" placeholder="From Jeremy (saved on this device)">
   <label for="gTx">Transcript</label>
   <textarea id="gTx" placeholder="In Fathom: open the call, Transcript, Copy. Then paste it here."></textarea>
   <button class="pri g-go" id="gGo">Grade my call</button>
@@ -74,7 +72,7 @@
 
     const $ = (id) => document.getElementById(id);
     let lastReview = "", lastName = "call";
-    try { $("gCode").value = localStorage.getItem("wyopTeamCode") || ""; $("gRep").value = localStorage.getItem("wyopRep") || ""; } catch (e) {}
+    try { $("gRep").value = localStorage.getItem("wyopRep") || ""; } catch (e) {}
 
     const libs = Promise.all([
       load("https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"),
@@ -124,10 +122,9 @@
 
     $("gGo").addEventListener("click", async () => {
       $("gErr").textContent = "";
-      const transcript = $("gTx").value.trim(), code = $("gCode").value.trim();
-      if (!code) { $("gErr").textContent = "Enter the team code."; return; }
+      const transcript = $("gTx").value.trim();
       if (transcript.length < 2000) { $("gErr").textContent = "Paste the whole transcript first."; return; }
-      try { localStorage.setItem("wyopTeamCode", code); localStorage.setItem("wyopRep", $("gRep").value.trim()); } catch (e) {}
+      try { localStorage.setItem("wyopRep", $("gRep").value.trim()); } catch (e) {}
       $("gGo").disabled = true;
       $("gStatus").textContent = "Reading your call… this takes 1–2 minutes."; $("gStatus").classList.remove("hide");
       await libs;
@@ -135,7 +132,7 @@
       try {
         const res = await fetch(GRADER_URL, {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-Team-Code": code },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ transcript, rep: $("gRep").value.trim(), callType: $("gType").value }),
         });
         if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || "Something went wrong."); }
