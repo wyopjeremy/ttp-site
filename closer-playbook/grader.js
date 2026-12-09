@@ -49,11 +49,7 @@
 
     root.innerHTML = `
 <div id="gForm">
-  <div class="g-row">
-    <div><label for="gRep">Your name</label><input id="gRep" autocomplete="name"></div>
-    <div><label for="gType">Call type</label><select id="gType"><option>first call</option><option>second call</option><option>webinar game plan call</option><option>follow-up</option></select></div>
-  </div>
-  <label for="gTx">Transcript</label>
+  <label for="gTx">Paste the transcript here:</label>
   <textarea id="gTx" placeholder="In Fathom: open the call, Transcript, Copy. Then paste it here."></textarea>
   <button class="pri g-go" id="gGo">Grade my call</button>
   <p class="g-note">Nothing you paste is saved. Download your review if you want to keep it.</p>
@@ -72,8 +68,7 @@
 
     const $ = (id) => document.getElementById(id);
     let lastReview = "", lastName = "call";
-    try { $("gRep").value = localStorage.getItem("wyopRep") || ""; } catch (e) {}
-
+    
     const libs = Promise.all([
       load("https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"),
       load("https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"),
@@ -124,8 +119,7 @@
       $("gErr").textContent = "";
       const transcript = $("gTx").value.trim();
       if (transcript.length < 2000) { $("gErr").textContent = "Paste the whole transcript first."; return; }
-      try { localStorage.setItem("wyopRep", $("gRep").value.trim()); } catch (e) {}
-      $("gGo").disabled = true;
+            $("gGo").disabled = true;
       $("gStatus").textContent = "Reading your call… this takes 1–2 minutes."; $("gStatus").classList.remove("hide");
       await libs;
       let full = "";
@@ -133,7 +127,7 @@
         const res = await fetch(GRADER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ transcript, rep: $("gRep").value.trim(), callType: $("gType").value }),
+          body: JSON.stringify({ transcript, callType: "unknown: work it out from the call" }),
         });
         if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || "Something went wrong."); }
         $("gForm").classList.add("hide"); $("gResult").classList.remove("hide");
