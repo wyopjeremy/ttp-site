@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Get Your Sales Call Graded · WYOP</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<style>
+  :root { --ink:#111; --muted:#6b6b6b; --line:#e6e6e6; --bg:#fafafa; --accent:#1d4ed8; --good:#15803d; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+  h1 { font-size: 40px; line-height:1.1; letter-spacing:-0.02em; margin:0 0 8px; }
+  .sub { color:var(--muted); font-size:18px; margin:0 0 40px; }
+  label { display:block; font-weight:600; font-size:14px; margin:20px 0 6px; }
+  input, select, textarea { width:100%; font:inherit; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  textarea { min-height: 260px; resize: vertical; font-size:14px; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  button { font:inherit; font-weight:600; border:0; border-radius:999px; padding:14px 28px; cursor:pointer; }
+  .primary { background:var(--ink); color:#fff; margin-top:24px; }
+  .primary:disabled { opacity:.4; cursor:default; }
+  .ghost { background:#fff; border:1px solid var(--line); color:var(--ink); padding:10px 18px; }
+  .note { color:var(--muted); font-size:13px; margin-top:12px; }
+  .err { color:var(--bad); margin-top:16px; font-weight:600; }
+  #status { margin-top:24px; color:var(--muted); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:32px; margin-top:32px; }
+  .score { display:flex; align-items:baseline; gap:12px; }
+  .big { font-size:72px; font-weight:700; letter-spacing:-0.03em; line-height:1; }
+  .of { color:var(--muted); font-size:22px; }
+  .chip { display:inline-block; font-size:13px; font-weight:600; padding:4px 12px; border-radius:999px; margin-left:auto; }
+  .chip.yes { background:#e5f4e4; color:var(--good); } .chip.no { background:#f0efec; color:var(--muted); }
+  .cause { margin:16px 0 24px; font-size:17px; }
+  .bar { display:grid; grid-template-columns: 210px 1fr 48px; align-items:center; gap:12px; margin:10px 0; font-size:14px; }
+  .bar .w { color:var(--muted); font-size:12px; }
+  .track { height:10px; background:#f0efec; border-radius:999px; overflow:hidden; }
+  .fill { height:100%; border-radius:999px; }
+  .val { text-align:right; font-weight:600; }
+  .review h1 { font-size:24px; } .review h2 { font-size:20px; margin-top:32px; } .review h3 { font-size:16px; }
+  .review blockquote { margin:0; padding-left:14px; border-left:3px solid var(--line); color:#333; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+  .hidden { display:none; }
+  @media (max-width: 600px) { .row { grid-template-columns:1fr; } .bar { grid-template-columns: 130px 1fr 40px; } .big { font-size:56px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="note" style="margin:0 0 24px"><a href="../" style="color:inherit">← Closer Playbook</a></p>
+  <h1>Get your sales call graded.</h1>
+  <p class="sub">Paste your Fathom transcript. You'll get the same review Jeremy's grader gives: six scored sections, what to keep, and the exact words to use next time.</p>
+
+  <section id="form">
+    <div class="row">
+      <div><label for="rep">Your name</label><input id="rep" placeholder="David Rodas"></div>
+      <div><label for="type">Call type</label>
+        <select id="type">
+          <option>first call</option><option>second call</option><option>webinar game plan call</option><option>follow-up</option>
+        </select></div>
+    </div>
+    <label for="code">Team code</label>
+    <input id="code" type="password" placeholder="From Jeremy (saved on this device)">
+    <label for="tx">Transcript</label>
+    <textarea id="tx" placeholder="In Fathom: open the call, Transcript, Copy. Then paste it here."></textarea>
+    <button class="primary" id="go">Grade my call</button>
+    <p class="note">Nothing you paste is saved. Download your review if you want to keep it.</p>
+    <p class="err" id="err"></p>
+  </section>
+
+  <p id="status" class="hidden"></p>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="score"><span class="big" id="total">–</span><span class="of">/ 10</span><span class="chip" id="win"></span></div>
+      <p class="cause" id="cause"></p>
+      <div id="bars"></div>
+    </div>
+    <div class="card review" id="review"></div>
+    <div class="actions">
+      <button class="ghost" id="copy">Copy review</button>
+      <button class="ghost" id="dl">Download</button>
+      <button class="ghost" id="again">Grade another call</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// Set this to your Worker's address after deploying it (see SETUP.md).
+const GRADER_URL = "https://wyop-call-grader.YOUR-SUBDOMAIN.workers.dev";
+
+const SECTIONS = [
+  ["intro", "Intro, rapport and frame", 5],
+  ["discovery", "Discovery", 25],
+  ["prepitch", "Pre-pitch and bridge", 15],
+  ["pitch", "Pitch", 20],
+  ["temp_check", "Temp check and pre-handling", 10],
+  ["close", "Close and objection handling", 25],
+];
+const $ = (id) => document.getElementById(id);
+let lastReview = "", lastName = "call";
+
+try { $("code").value = localStorage.getItem("wyopTeamCode") || ""; $("rep").value = localStorage.getItem("wyopRep") || ""; } catch (e) {}
+
+function weighted(s) {
+  let sum = 0, w = 0;
+  for (const [k, , wt] of SECTIONS) { const v = s[k]; if (typeof v === "number") { sum += v * wt; w += wt; } }
+  return w ? Math.round((sum / w) * 10) / 10 : null;
+}
+function color(v) { return v >= 8 ? "var(--good)" : v >= 6 ? "var(--accent)" : v >= 4 ? "var(--warn)" : "var(--bad)"; }
+
+function showScores(s) {
+  const t = weighted(s);
+  $("total").textContent = t === null ? "–" : t.toFixed(1);
+  $("total").style.color = t === null ? "" : color(t);
+  const win = $("win");
+  win.textContent = s.winnable ? "Winnable" : "Not winnable on the day";
+  win.className = "chip " + (s.winnable ? "yes" : "no");
+  win.title = s.winnable_reason || "";
+  $("cause").textContent = s.root_cause || "";
+  const bars = $("bars"); bars.textContent = "";
+  for (const [k, label, wt] of SECTIONS) {
+    const v = s[k];
+    const row = document.createElement("div"); row.className = "bar";
+    const name = document.createElement("div"); name.textContent = label + " ";
+    const w = document.createElement("span"); w.className = "w"; w.textContent = wt + "%"; name.appendChild(w);
+    const track = document.createElement("div"); track.className = "track";
+    const fill = document.createElement("div"); fill.className = "fill";
+    if (typeof v === "number") { fill.style.width = (v * 10) + "%"; fill.style.background = color(v); }
+    track.appendChild(fill);
+    const val = document.createElement("div"); val.className = "val"; val.textContent = typeof v === "number" ? v : "n/a";
+    row.append(name, track, val); bars.appendChild(row);
+  }
+  lastName = (s.prospect || "call").replace(/[^A-Za-z0-9 ._-]/g, "").trim() || "call";
+}
+
+function render(full) {
+  const m = full.match(/<scores>([\s\S]*?)<\/scores>/);
+  let review = full;
+  if (m) {
+    try { showScores(JSON.parse(m[1])); } catch (e) {}
+    review = full.slice(full.indexOf("</scores>") + 9);
+  } else if (full.includes("<scores>")) { review = ""; }
+  lastReview = review.trim();
+  $("review").innerHTML = DOMPurify.sanitize(marked.parse(lastReview));
+}
+
+$("go").onclick = async () => {
+  $("err").textContent = "";
+  if (GRADER_URL.includes("YOUR-SUBDOMAIN")) { $("err").textContent = "The grader isn't switched on yet. Ask Jeremy."; return; }
+  const transcript = $("tx").value.trim(), code = $("code").value.trim();
+  if (!code) { $("err").textContent = "Enter the team code."; return; }
+  if (transcript.length < 2000) { $("err").textContent = "Paste the whole transcript first."; return; }
+  try { localStorage.setItem("wyopTeamCode", code); localStorage.setItem("wyopRep", $("rep").value.trim()); } catch (e) {}
+  $("go").disabled = true;
+  $("status").textContent = "Reading your call… this takes 1–2 minutes."; $("status").classList.remove("hidden");
+  let full = "";
+  try {
+    const res = await fetch(GRADER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Team-Code": code },
+      body: JSON.stringify({ transcript, rep: $("rep").value.trim(), callType: $("type").value }),
+    });
+    if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || "Something went wrong."); }
+    $("form").classList.add("hidden"); $("result").classList.remove("hidden");
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split("\n"); buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith("data:")) continue;
+        let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
+        if (ev.type === "content_block_delta" && ev.delta && ev.delta.text) { full += ev.delta.text; render(full); }
+        if (ev.type === "error") throw new Error("The grader stopped partway. Try again.");
+      }
+      $("status").textContent = "Writing your review…";
+    }
+    $("status").classList.add("hidden");
+  } catch (e) {
+    $("status").classList.add("hidden");
+    if (!full) { $("form").classList.remove("hidden"); $("result").classList.add("hidden"); }
+    $("err").textContent = e.message || "Something went wrong.";
+    if (full) { $("status").textContent = e.message; $("status").classList.remove("hidden"); }
+  } finally { $("go").disabled = false; }
+};
+
+$("copy").onclick = () => navigator.clipboard.writeText(lastReview).then(() => { $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy review", 1500); });
+$("dl").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lastReview], { type: "text/markdown" }));
+  a.download = "Call Review - " + lastName + ".md"; a.click();
+};
+$("again").onclick = () => { $("tx").value = ""; $("result").classList.add("hidden"); $("form").classList.remove("hidden"); window.scrollTo(0, 0); };
+</script>
+</body>
+</html>
