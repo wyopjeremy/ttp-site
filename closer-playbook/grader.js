@@ -120,7 +120,13 @@
       const transcript = $("gTx").value.trim();
       if (transcript.length < 2000) { $("gErr").textContent = "Paste the whole transcript first."; return; }
             $("gGo").disabled = true;
-      $("gStatus").textContent = "Reading your call… this takes 1–2 minutes."; $("gStatus").classList.remove("hide");
+      const t0 = Date.now(); let writing = false;
+      const tick = () => {
+        const sec = Math.floor((Date.now() - t0) / 1000), m = Math.floor(sec / 60), ss = String(sec % 60).padStart(2, "0");
+        $("gStatus").textContent = (writing ? "Writing your review… " : "Reading your call. This takes 1–2 minutes, keep this page open… ") + m + ":" + ss;
+      };
+      tick(); const timer = setInterval(tick, 1000);
+      $("gStatus").classList.remove("hide");
       await libs;
       let full = "";
       try {
@@ -130,7 +136,7 @@
           body: JSON.stringify({ transcript, callType: "unknown: work it out from the call" }),
         });
         if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || "Something went wrong."); }
-        $("gForm").classList.add("hide"); $("gResult").classList.remove("hide");
+        $("gForm").classList.add("hide");
         const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
         while (true) {
           const { value, done } = await reader.read(); if (done) break;
@@ -139,13 +145,15 @@
           for (const line of lines) {
             if (!line.startsWith("data:")) continue;
             let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
-            if (ev.type === "content_block_delta" && ev.delta && ev.delta.text) { full += ev.delta.text; render(full); }
+            if (ev.type === "content_block_delta" && ev.delta && ev.delta.text) { full += ev.delta.text; if (!writing) $("gResult").classList.remove("hide"); writing = true; render(full); }
             if (ev.type === "error") throw new Error("The grader stopped partway. Try again.");
           }
-          $("gStatus").textContent = "Writing your review…";
         }
+        clearInterval(timer);
+        if (!full) throw new Error("The grader didn't send a review back. Try again.");
         $("gStatus").classList.add("hide");
       } catch (e) {
+        clearInterval(timer);
         if (!full) { $("gForm").classList.remove("hide"); $("gResult").classList.add("hide"); $("gStatus").classList.add("hide"); $("gErr").textContent = e.message || "Something went wrong."; }
         else { $("gStatus").textContent = e.message || "Something went wrong."; }
       } finally { $("gGo").disabled = false; }
