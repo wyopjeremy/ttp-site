@@ -128,7 +128,7 @@
       tick(); const timer = setInterval(tick, 1000);
       $("gStatus").classList.remove("hide");
       await libs;
-      let full = "";
+      let full = "", stopReason = "", lastType = "";
       try {
         const res = await fetch(GRADER_URL, {
           method: "POST",
@@ -145,12 +145,18 @@
           for (const line of lines) {
             if (!line.startsWith("data:")) continue;
             let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
+            lastType = ev.type || lastType;
+            if (ev.type === "message_delta" && ev.delta && ev.delta.stop_reason) stopReason = ev.delta.stop_reason;
             if (ev.type === "content_block_delta" && ev.delta && ev.delta.text) { full += ev.delta.text; if (!writing) $("gResult").classList.remove("hide"); writing = true; render(full); }
             if (ev.type === "error") throw new Error("The grader stopped partway. Try again.");
           }
         }
         clearInterval(timer);
-        if (!full) throw new Error("The grader didn't send a review back. Try again.");
+        if (!full) {
+          const secs = Math.round((Date.now() - t0) / 1000);
+          console.warn("Grader ended with no review", { stopReason, lastType, secs });
+          throw new Error(stopReason === "max_tokens" ? "The grader ran out of room before writing the review (it spent it all thinking). Tell Jeremy: code max_tokens." : "The grader didn't send a review back (" + (stopReason || lastType || "no events") + ", " + secs + "s). Try again, and tell Jeremy if it happens twice.");
+        }
         $("gStatus").classList.add("hide");
       } catch (e) {
         clearInterval(timer);
