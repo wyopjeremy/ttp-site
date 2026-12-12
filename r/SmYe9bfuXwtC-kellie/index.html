@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Kellie · Trust the Process</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap');
+:root{--bg:#f6f4ee;--fg:#1d1f1c;--mut:#6e716a;--line:#e4e1d7;--card:#fff;--acc:#2f6f5e;--accbg:#e8f2ee;--hl:#c4622d;--hlbg:#fbeee5;--ok:#2f7d4f;--warn:#b7791f;--bad:#c2412d}
+@media (prefers-color-scheme:dark){:root{--bg:#151614;--fg:#eeece5;--mut:#9a9c94;--line:#2e302b;--card:#1e201c;--acc:#74c3a5;--accbg:#1a2a24;--hl:#ec9061;--hlbg:#33241b;--ok:#6cc38d;--warn:#e0b25a;--bad:#ef7a66}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.band{background:radial-gradient(1200px 400px at 85% -10%,#2e7d68 0%,transparent 60%),linear-gradient(135deg,#0f3029,#17463b 60%,#1d5446);color:#f4f1e8;padding:48px 20px 70px}
+.wrap{max-width:1000px;margin:0 auto}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9d6c5;font-weight:600}
+h1{font:600 50px/1.02 Fraunces,Georgia,serif;margin:10px 0 0}.tag{font:400 20px/1.35 Fraunces,Georgia,serif;color:#d9eee5;margin:10px 0 0}
+.hero{display:flex;gap:34px;flex-wrap:wrap;align-items:center;margin-top:30px}
+.rg{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ring{--p:0;--t:0;width:116px;height:116px;border-radius:50%;background:conic-gradient(#f0a875 calc(var(--p)*1%),rgba(255,255,255,.14) 0);display:grid;place-items:center;position:relative}
+.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#16433a}.ring span{position:relative;font:600 30px/1 Fraunces,Georgia,serif}
+.ring em{position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent calc(var(--t)*1% - .6%),#fff calc(var(--t)*1% - .6%) calc(var(--t)*1% + .6%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 52px,#000 53px);mask:radial-gradient(circle,transparent 52px,#000 53px)}
+.rg.big .ring{width:150px;height:150px}.rg.big .ring:before{inset:11px}.rg.big .ring span{font-size:40px}.rg.big .ring em{-webkit-mask:radial-gradient(circle,transparent 68px,#000 69px);mask:radial-gradient(circle,transparent 68px,#000 69px)}
+.rl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#bcdccf;font-weight:600}.rt{font-size:12px;color:#bcdccf}
+.card .ring:before{background:var(--card)}.card .ring{background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0)}.card .ring em{background:conic-gradient(transparent calc(var(--t)*1% - .6%),var(--fg) calc(var(--t)*1% - .6%) calc(var(--t)*1% + .6%),transparent 0)}.card .rl,.card .rt{color:var(--mut)}
+main{max-width:1000px;margin:-34px auto 0;padding:0 20px 70px;display:grid;gap:24px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 24px rgba(20,40,30,.05)}
+.card.focus{border-top:4px solid var(--hl)}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--accbg);color:var(--acc)}.chip.hl{background:var(--hlbg);color:var(--hl)}
+h2{font:600 26px/1.2 Fraunces,Georgia,serif;margin:10px 0 0}h3{font:600 18px/1.3 Fraunces,Georgia,serif;margin:22px 0 10px}.h2s{color:var(--mut);margin:6px 0 16px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.kc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.kl{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600}.kv{font:600 30px/1 Fraunces,Georgia,serif}
+.kc.ok .kv{color:var(--ok)}.kc.warn .kv{color:var(--warn)}.kc.bad .kv{color:var(--bad)}
+.kb{position:relative;height:8px;border-radius:99px;background:var(--line)}.kb i{display:block;height:8px;border-radius:99px;background:var(--acc)}.kc.ok .kb i{background:var(--ok)}.kc.warn .kb i{background:var(--warn)}.kc.bad .kb i{background:var(--bad)}
+.kb b{position:absolute;top:-4px;width:2px;height:16px;background:var(--fg);border-radius:2px}
+.ks{font-size:12px;color:var(--mut)}.kp{font-size:12px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}.kp.ok strong{color:var(--ok)}.kp.warn strong{color:var(--warn)}.kp.bad strong{color:var(--bad)}
+.legend{font-size:12px;color:var(--mut);display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}.legend i{display:inline-block;width:2px;height:12px;background:var(--fg);vertical-align:middle;margin-right:6px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.day{border-radius:12px;padding:10px 12px;border:1px solid var(--line)}.dd{font-size:12px;color:var(--mut)}.dt2{font-weight:600;font-size:14px;margin:2px 0}.dn{font-size:11px;color:var(--mut)}
+.day.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:var(--ok)}.day.cv{background:color-mix(in srgb,var(--acc) 14%,transparent);border-color:var(--acc)}.day.warn{background:color-mix(in srgb,var(--warn) 14%,transparent);border-color:var(--warn)}.day.bad{background:color-mix(in srgb,var(--bad) 12%,transparent);border-color:var(--bad)}.day.na{opacity:.6}
+.stks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}.sl{font-size:14px;margin-bottom:6px}.sb{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}.sb i{display:block}.sb i.ok{background:var(--ok)}.sb i.cv{background:var(--acc)}.sb i.warn{background:var(--warn)}.sb i.bad{background:var(--bad)}.sk{font-size:12px;color:var(--mut);margin-top:6px}
+.fr{display:grid;grid-template-columns:130px 1fr 54px minmax(90px,150px);gap:10px;align-items:center;padding:5px 0}.fr span{font-size:14px}.fb{height:14px;border-radius:6px;background:var(--line)}.fb i{display:block;height:14px;border-radius:6px;background:var(--acc)}.fr b{text-align:right;font-variant-numeric:tabular-nums}.fr em{font-style:normal;font-size:12px;color:var(--mut)}
+@media (max-width:600px){.fr{grid-template-columns:100px 1fr 44px}.fr em{grid-column:1/-1;margin-top:-4px}}
+.fgrid{display:flex;gap:30px;align-items:center;flex-wrap:wrap}.fstat .big{font:600 34px/1 Fraunces,Georgia,serif;margin:0}.fstat small{font:400 15px Inter,sans-serif;color:var(--mut)}
+.trend{display:flex;align-items:center;gap:8px;margin:12px 0 4px}.trend .dot{width:12px;height:12px;border-radius:50%;background:var(--acc)}.tl{font-size:13px;font-weight:600}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ex{border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-left:4px solid var(--acc);display:flex;flex-direction:column;gap:8px}.ex.k-miss{border-left-color:var(--hl)}
+.exh{display:flex;justify-content:space-between;align-items:center;gap:8px}.exd{font-size:13px;color:var(--mut)}.exw{margin:0;font-size:14px}
+.say{margin:0;font-size:14px;background:var(--hlbg);border-radius:10px;padding:10px 12px}.say span{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--hl);margin-bottom:2px}
+.play{font:inherit;font-size:13px;font-weight:500;border:0;background:var(--acc);color:#fff;border-radius:99px;padding:6px 13px 6px 11px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}.ex.k-miss .play{background:var(--hl)}.pi{font-size:10px}
+@media (prefers-color-scheme:dark){.play{color:#10130f}}
+.why{background:var(--bg);border-radius:14px;padding:16px 18px;margin-bottom:6px}.wl{font-size:14px;margin-bottom:10px}
+.cmp{display:grid;grid-template-columns:50px 1fr 48px;gap:10px;align-items:center;margin:6px 0}.cmp span{font-size:13px;color:var(--mut)}.cmp b{text-align:right;font-variant-numeric:tabular-nums}
+.cb{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.cb i{display:block;height:12px;border-radius:99px}.cb .you{background:var(--hl)}.cb .team{background:var(--mut)}
+.pr{display:grid;grid-template-columns:minmax(120px,190px) 1fr 48px 40px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.pr:last-child{border:0}
+.pr.isf .pl{color:var(--hl);font-weight:600}.pr.isf .pb i{background:var(--hl)}
+.pl{font-size:14px}.pb{position:relative;height:10px;border-radius:99px;background:var(--line)}.pb i{display:block;height:10px;border-radius:99px;background:var(--acc)}.pb b{position:absolute;top:-4px;width:2px;height:18px;background:var(--fg);border-radius:2px}
+.pv{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.pd{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:var(--mut)}.pd.up{color:var(--ok)}.pd.down{color:var(--bad)}
+.mut{color:var(--mut);font-size:13px}p{margin:6px 0}
+.foot{text-align:center;color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+dialog{border:0;border-radius:20px;padding:0;max-width:640px;width:calc(100% - 32px);background:var(--card);color:var(--fg);box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden}dialog::backdrop{background:rgba(10,25,20,.55);backdrop-filter:blur(3px)}
+.dh{padding:22px 24px 14px;background:linear-gradient(135deg,#0f3029,#1d5446);color:#f4f1e8}.dk{color:#f0a875;font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}.dt{font:600 24px/1.2 Fraunces,Georgia,serif;margin:6px 0}.dw{color:#d3e6de;margin:0}
+.dsay{margin:12px 24px 0;font-size:14px;background:var(--hlbg);border-radius:10px;padding:10px 12px}.dsay b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--hl)}
+.lines{padding:8px 24px;max-height:50vh;overflow:auto}.ln{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.ln:last-child{border:0}.lt{color:var(--mut);font-size:12px;padding-top:2px;font-variant-numeric:tabular-nums}.ls{font-size:12px;font-weight:600;color:var(--mut)}.ln.rep .ls{color:var(--acc)}.ln.rep .tx{font-weight:500}
+.df{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 18px;border-top:1px solid var(--line)}.df a{color:var(--acc);font-weight:600}.x{font:inherit;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:99px;padding:7px 16px;cursor:pointer}
+@media (max-width:600px){h1{font-size:38px}.card{padding:18px}.pr{grid-template-columns:1fr 44px 36px}.pb{grid-column:1/-1;order:5}}
+</style></head><body>
+<header class="band"><div class="wrap"><div class="eyebrow">Trust the Process · Closer · Week of Dec 7 – Dec 13</div><h1>Kellie</h1>
+<p class="tag">Your numbers, your focus, your plays.</p>
+<div class="hero"><div class="rg big"><div class="ring" style="--p:0;--t:55"><span>—</span><em></em></div><div class="rl">Your process</div><div class="rt">Team 55%</div></div><div class="rt" style="max-width:280px">No calls graded yet. Your ring fills in once your first live calls are graded. The white tick is the closer team average.</div></div></div></header>
+<main>
+<section class="card"><div class="chip">Numbers vs target</div><h2>December so far</h2><p class="h2s">Monthly targets from your scorecard. Tracker filled through — (no numbers logged yet).</p>
+<div class="kgrid"><div class="kc "><div class="kl">Calls booked</div><div class="kv">—</div><div class="kb"><i style="width:0%"></i><b style="left:0%" title="where you should be today"></b></div><div class="ks">Goal 100 · on pace: —</div><div class="kp ">November: <strong>—</strong> of 100</div></div><div class="kc "><div class="kl">Live calls</div><div class="kv">—</div><div class="kb"><i style="width:0%"></i><b style="left:0%" title="where you should be today"></b></div><div class="ks">Goal 60 · on pace: —</div><div class="kp ">November: <strong>—</strong> of 60</div></div><div class="kc "><div class="kl">Show rate</div><div class="kv">—</div><div class="kb"><i style="width:0%"></i><b style="left:67%" title="goal"></b></div><div class="ks">Goal 60%</div><div class="kp ">November: <strong>—</strong> of 60%</div></div><div class="kc "><div class="kl">Closes</div><div class="kv">—</div><div class="kb"><i style="width:0%"></i><b style="left:0%" title="where you should be today"></b></div><div class="ks">Goal 12 · on pace: —</div><div class="kp ">November: <strong>—</strong> of 12</div></div><div class="kc "><div class="kl">Live call close rate</div><div class="kv">—</div><div class="kb"><i style="width:0%"></i><b style="left:67%" title="goal"></b></div><div class="ks">Goal 20%</div><div class="kp ">November: <strong>—</strong> of 20%</div></div><div class="kc "><div class="kl">Revenue</div><div class="kv">—</div><div class="kb"><i style="width:0%"></i><b style="left:0%" title="where you should be today"></b></div><div class="ks">Goal $81,600 · on pace: —</div><div class="kp ">November: <strong>—</strong> of $69,600</div></div><div class="kc "><div class="kl">Collected</div><div class="kv">—</div><div class="kb"><i style="width:0%"></i><b style="left:67%" title="goal"></b></div><div class="ks">Goal 50%</div><div class="kp ">November: <strong>—</strong> of 50%</div></div></div><div class="legend"><span><i></i>Counts: where you should be today. Rates: the goal.</span><span style="color:var(--ok)">● on track</span><span style="color:var(--warn)">● close</span><span style="color:var(--bad)">● behind</span></div></section>
+
+<section class="card focus"><div class="chip hl">Getting started</div><h2>Your ramp, one phase at a time</h2><p class="h2s">This page is yours. Bookmark it. Your numbers update every Monday and Thursday, before your Friday 1:1.</p><div class="why"><div class="wl"><b>Phase 1:</b> memorize the script.</div><div class="wl"><b>Phase 2:</b> up to 2 live calls a day. Every call gets graded. To move on: an 8.0 average over your last 10 graded calls.</div><div class="wl"><b>Phase 3:</b> full calendar.</div></div><h3>What shows up here next</h3><p class="mut">Once your first live calls are graded: your process score against the team, your best plays, and one focus for the week with the moments to fix. We win from the process.</p></section>
+<section class="card"><div class="chip">The process</div><h2>You vs the team</h2><p class="h2s">How often each step happened on your calls this week. The dark tick is the team. The team&#39;s focus is in orange.</p><div class="pr"><div class="pl">Current state</div><div class="pb"><i style="width:0%"></i><b style="left:69%"></b></div><div class="pv">—</div><div class="pd "></div></div><div class="pr"><div class="pl">Desired future state</div><div class="pb"><i style="width:0%"></i><b style="left:75%"></b></div><div class="pv">—</div><div class="pd "></div></div><div class="pr"><div class="pl">Impact</div><div class="pb"><i style="width:0%"></i><b style="left:56%"></b></div><div class="pv">—</div><div class="pd "></div></div><div class="pr isf"><div class="pl">Cost of not reaching it</div><div class="pb"><i style="width:0%"></i><b style="left:29%"></b></div><div class="pv">—</div><div class="pd "></div></div><div class="pr"><div class="pl">Pre-pitch: the blueprint</div><div class="pb"><i style="width:0%"></i><b style="left:40%"></b></div><div class="pv">—</div><div class="pd "></div></div><div class="pr"><div class="pl">A pitch that matches</div><div class="pb"><i style="width:0%"></i><b style="left:67%"></b></div><div class="pv">—</div><div class="pd "></div></div><div class="pr"><div class="pl">Temp check</div><div class="pb"><i style="width:0%"></i><b style="left:62%"></b></div><div class="pv">—</div><div class="pd "></div></div><div class="pr"><div class="pl">Objection handling</div><div class="pb"><i style="width:0%"></i><b style="left:42%"></b></div><div class="pv">—</div><div class="pd "></div></div></section>
+<div class="foot">Trust the process · Write Your Own Pass</div>
+</main>
+<dialog id="d"><div class="dh"><div class="dk" id="dk"></div><div class="dt" id="dt"></div><p class="dw" id="dw"></p></div><div id="ds"></div><div class="lines" id="dl"></div><div class="df"><span id="da"></span><button class="x" id="dx">Close</button></div></dialog>
+<script id="ex" type="application/json">{}</script>
+<script>
+(function(){
+  var X = JSON.parse(document.getElementById('ex').textContent), d = document.getElementById('d');
+  function t(id, s){ document.getElementById(id).textContent = s || ''; }
+  document.querySelectorAll('.play').forEach(function(b){ b.addEventListener('click', function(){
+    var p = X[b.dataset.k]; if (!p) return;
+    t('dk', (p.kind === 'miss' ? 'Moment to fix · ' : 'Your play · ') + p.label); t('dt', p.date + ' · ' + (p.prospect_first || '') + ' · ' + (p.ts || '')); t('dw', p.why);
+    var S = document.getElementById('ds'); S.replaceChildren();
+    if (p.kind === 'miss' && p.say_instead) { var w = document.createElement('div'); w.className = 'dsay'; var bb = document.createElement('b'); bb.textContent = 'Say instead'; w.append(bb, document.createTextNode(p.say_instead)); S.append(w); }
+    var L = document.getElementById('dl'); L.replaceChildren();
+    (p.snippet || []).forEach(function(x){
+      var r = document.createElement('div'); r.className = 'ln' + (x.speaker === 'Prospect' ? '' : ' rep');
+      var a = document.createElement('div'); a.className = 'lt'; a.textContent = x.ts || '';
+      var b2 = document.createElement('div'); var s = document.createElement('div'); s.className = 'ls'; s.textContent = x.speaker === 'Prospect' ? 'Prospect' : p.who;
+      var q = document.createElement('div'); q.className = 'tx'; q.textContent = x.text; b2.append(s, q); r.append(a, b2); L.append(r);
+    });
+    var A = document.getElementById('da'); A.replaceChildren();
+    if (p.link && p.link.indexOf('https://') === 0) { var k = document.createElement('a'); k.href = p.link; k.target = '_blank'; k.rel = 'noopener'; k.textContent = 'Listen in Fathom'; A.append(k); }
+    d.showModal();
+  }); });
+  document.getElementById('dx').addEventListener('click', function(){ d.close(); });
+  d.addEventListener('click', function(ev){ if (ev.target === d) d.close(); });
+})();
+</script></body></html>
